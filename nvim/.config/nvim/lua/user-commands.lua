@@ -1,12 +1,12 @@
 local user_command = vim.api.nvim_create_user_command
 
----Returns all plugins that match the current search query.
----Can be used to provide autocompletion to `Pack-` user commands.
----@param match string Search query to match plugins against.
----@return table
-local function plugin_autocompletion(match)
-  return vim.iter(vim.pack.get()):map(function(pack) return pack.spec.name end):filter(function(pack) return pack:find(match) end):totable()
-end
+-- ---Returns all plugins that match the current search query.
+-- ---Can be used to provide autocompletion to `Pack-` user commands.
+-- ---@param match string Search query to match plugins against.
+-- ---@return table
+-- local function plugin_autocompletion(match)
+--   return vim.iter(vim.pack.get()):map(function(pack) return pack.spec.name end):filter(function(pack) return pack:find(match) end):totable()
+-- end
 
 ---Returns a list of plugins that are currently *active*.
 ---@return table
@@ -19,30 +19,6 @@ end
 local function get_inactive_plugins()
   return vim.iter(vim.pack.get()):filter(function(pack) return not pack.active end):map(function(pack) return pack.spec.name end):totable()
 end
-
-user_command("PackUpdate", function(args)
-  if #args.fargs ~= 0 then
-    vim.pack.update(args.fargs, { force = args.bang })
-  else
-    vim.pack.update(nil, { force = args.bang })
-  end
-end, {
-  desc = "Update plugins",
-  nargs = "*",
-  bang = true,
-  complete = plugin_autocompletion,
-})
-
-user_command("PackDelete", function(args) vim.pack.del(args.fargs, { force = args.bang }) end, {
-  desc = "Delete plugins",
-  nargs = "+",
-  bang = true,
-  complete = plugin_autocompletion,
-})
-
-user_command("PackRestore", function() vim.pack.update(nil, { target = "lockfile" }) end, {
-  desc = "Restore plugins according to the lockfile",
-})
 
 -- Adapted from https://github.com/Sin-cy/dotfiles/blob/ca13116138957d7a87a1f946fde36f5e9cf7a1cb/nvim-nightly/.config/nvim-nightly/lua/sethy/pack.lua#L108
 user_command("PackClean", function()
