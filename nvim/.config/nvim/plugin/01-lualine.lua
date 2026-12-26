@@ -103,8 +103,22 @@ end
 ---
 ---If there are neither formatters nor LSPs configured for the current buffer, the component
 ---will be hidden.
+---
+---The result is cached per buffer in `vim.b.formatter_status` because resolving formatters
+---requires filesystem lookups, while the statusline is redrawn on every cursor movement.
+---
+---The cache is invalidated when:
+---- The `package.json` version changes (the web dev formatters depend on its dependencies)
+---- Any of the buffer events below fire
 ---@return string
 local function formatter_status()
+  local package_json_version = require("package-json").version()
+  local cached = vim.b.formatter_status
+
+  if cached and cached.package_json_version == package_json_version then
+    return cached.status
+  end
+
   local formatter_data, lsp_fallback = require("conform").list_formatters_to_run(0)
   local formatters = vim.iter(formatter_data):map(function(value) return value.name end):totable()
 
@@ -112,8 +126,20 @@ local function formatter_status()
     table.insert(formatters, "LSP")
   end
 
-  return table.concat(formatters, ", ")
+  local status = table.concat(formatters, ", ")
+  vim.b.formatter_status = { status = status, package_json_version = package_json_version }
+  return status
 end
+
+vim.api.nvim_create_autocmd({ "BufWritePost", "FileType", "LspAttach", "LspDetach" }, {
+  desc = "Invalidate the cached formatter statusline component",
+  group = vim.api.nvim_create_augroup("lualine_formatter_status", {}),
+  callback = function(ev)
+    if vim.api.nvim_buf_is_valid(ev.buf) then
+      vim.b[ev.buf].formatter_status = nil
+    end
+  end,
+})
 
 ---Displays an icon for each enabled `Snacks` toggle that has an associated icon in `utils.icons`.
 ---@return string
