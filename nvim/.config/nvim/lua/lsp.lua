@@ -119,6 +119,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local status = value.kind ~= "end" and "running" or "success"
         local message = (not value.message and status ~= "success") and status or value.message or "done"
 
+        -- Ignore empty messages
+        if #message == 0 then
+          return
+        end
+
         -- Truncate messages if they're too long (e.g., Rust Analyzer)
         if #message > 40 then
           message = message:sub(1, 37) .. "..."
