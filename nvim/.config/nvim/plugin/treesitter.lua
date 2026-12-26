@@ -15,31 +15,33 @@ vim.api.nvim_create_autocmd("PackChanged", {
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 
 local ts = require("nvim-treesitter")
-local utils = require("utils")
-local indent_ignore_filetypes = {
-  unpack(utils.css_filetypes),
-}
+local indent_ignore_filetypes = {}
 
 -- Ensure the following parsers are immediately installed
 ts.install({
+  -- These are nice to have instantly
+  "vim",
   "lua",
-  "luadoc",
-  "tsx",
-  "typescript",
   "javascript",
-  "jsdoc",
+  "typescript",
+  "jsx",
+  "tsx",
   "html",
   "css",
-  "styled", -- For styled-components
-  "markdown",
-  "markdown_inline",
-  "yaml",
-  "regex", -- For certain pickers
-  "latex",
-  "query",
   "gitcommit",
-  "c",
+  "markdown",
+  "yaml",
+
+  -- Misc. (these don't install automatically)
+  "markdown_inline",
+  "query",
+  "styled", -- For styled-components
+  "regex", -- For certain pickers
   "diff", -- For diff hover previews
+  "latex",
+  "jsdoc",
+  "luadoc",
+  "comment",
 }):wait(300000) -- Wait max 5 minutes
 
 vim.api.nvim_create_autocmd("FileType", {
