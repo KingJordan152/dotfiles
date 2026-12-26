@@ -89,7 +89,7 @@ local function require_package_json(_, formatters)
       return false
     end
 
-    return package_json.dependencies[formatter] or package_json.devDependencies[formatter]
+    return package_json.dependencies[formatter] ~= nil or package_json.devDependencies[formatter] ~= nil
   end, formatters)
 end
 
