@@ -21,7 +21,7 @@ vim.g.diffs = {
       ours = "<leader>co",
       theirs = "<leader>ct",
       both = "<leader>cb",
-      none = "<leader>cx",
+      none = "<leader>c0",
       next = "]x",
       prev = "[x",
     },
@@ -33,5 +33,5 @@ vim.pack.add({
   "https://github.com/tpope/vim-fugitive",
   "https://github.com/lewis6991/gitsigns.nvim",
 
-  "https://forge.barrettruth.com/barrettruth/diffs.nvim",
+  "https://github.com/barrettruth/diffs.nvim",
 })
