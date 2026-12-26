@@ -134,10 +134,6 @@
       "rev": "cfd7088c943132deed5676f2f41721d2f63b40f7",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
-    "nvim-treesitter-context": {
-      "rev": "31ec3ecf0e9b3b62d6e725e4aeba5c4d19699800",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
-    },
     "nvim-treesitter-textobjects": {
       "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"
@@ -157,10 +153,6 @@
     "oil-lsp-diagnostics.nvim": {
       "rev": "282308383d8d8485937aaf3c28b44fa1cb26007a",
       "src": "https://github.com/JezerM/oil-lsp-diagnostics.nvim"
-    },
-    "opencode.nvim": {
-      "rev": "538cabf2f94fec9e7113faa641d2109b376f41ef",
-      "src": "https://github.com/nickjvandyke/opencode.nvim"
     },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
