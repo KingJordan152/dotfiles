@@ -167,6 +167,17 @@ require("lualine").setup({
       },
       {
         "diff",
+        -- Reuse Gitsigns' hunk counts instead of spawning separate `git diff` jobs.
+        source = function()
+          local status = vim.b.gitsigns_status_dict
+          if status then
+            return {
+              added = status.added,
+              modified = status.changed,
+              removed = status.removed,
+            }
+          end
+        end,
         symbols = {
           added = utils.icons.git.file.added,
           modified = utils.icons.git.file.modified,
