@@ -44,6 +44,13 @@ ts.install({
   "comment",
 }):wait(300000) -- Wait max 5 minutes
 
+-- Computed once (rather than on every `FileType` event), since both lookups are relatively expensive:
+-- `get_available` sorts every known parser, and `install` reloads the parser list and scans the install
+-- directories even when the parser is already installed.
+local utils = require("utils")
+local available_languages = utils.Set(ts.get_available())
+local installed_languages = utils.Set(require("nvim-treesitter.config").get_installed("parsers"))
+
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("treesitter.setup", {}),
   callback = function(args)
@@ -52,12 +59,15 @@ vim.api.nvim_create_autocmd("FileType", {
     local language = vim.treesitter.language.get_lang(filetype) or filetype
 
     -- Prevents Treesitter from running on buffers that don't correspond to an available language/parser
-    if not vim.tbl_contains(ts.get_available(), language) then
+    if not available_languages[language] then
       return
     end
 
-    -- Auto-install a language; already installed languages are ignored
-    ts.install(language):wait(300000) -- Wait max 5 minutes
+    -- Auto-install a language that isn't installed yet
+    if not installed_languages[language] then
+      ts.install(language):wait(300000) -- Wait max 5 minutes
+      installed_languages[language] = true
+    end
 
     -- Enable highlighting
     vim.treesitter.start(buf, language)
