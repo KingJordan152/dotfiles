@@ -120,7 +120,7 @@ end
 ---file in order for it to be activated. Otherwise, fallback to LSP formatters.
 ---@param bufnr integer Current buffer index.
 ---@return conform.FiletypeFormatterInternal
-local function web_dev_config(bufnr) return replace_eslint_with_lsp(require_cwd(bufnr, require_package_json(bufnr, web_dev_formatters))) end
+local function web_dev_config(bufnr) return require_cwd(bufnr, require_package_json(bufnr, web_dev_formatters)) end
 
 ---Same as `web_dev_config`, except this excludes linter formatters (e.g., `eslint_d`, `oxlint`, etc.)
 ---@param bufnr integer Current buffer index.
@@ -226,20 +226,20 @@ require("conform").setup({
   default_format_opts = {
     lsp_format = "fallback",
   },
-  format_on_save = function(bufnr)
-    if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
-      return
-    end
-
-    return { lsp_format = "fallback", timeout_ms = 750 }
-  end,
-  -- format_after_save = function(bufnr)
+  -- format_on_save = function(bufnr)
   --   if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
   --     return
   --   end
   --
-  --   return { lsp_format = "fallback" }
+  --   return { lsp_format = "fallback", timeout_ms = 750 }
   -- end,
+  format_after_save = function(bufnr)
+    if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+      return
+    end
+
+    return { lsp_format = "fallback" }
+  end,
 })
 
 -- ==== User Commands ====
