@@ -44,31 +44,31 @@ vim.o.cursorline = true
 vim.o.cursorlineopt = "both"
 
 -- Special icons used for various UI elements
-vim.opt.fillchars:append({
+vim.o.fillchars = {
   diff = "╱",
+  fold = " ", -- Remove trailing characters from `foldtext`
   lastline = ".", -- Truncated text
   eob = " ", -- Empty lines at end of buffer
   msgsep = "╍", -- Border icon for pager
-})
+}
 
 -- Special icons used for various whitespace (non-visible) characters
-vim.opt.listchars:append({
+vim.o.listchars = {
   tab = "» ",
   trail = "·",
   space = "·",
   nbsp = "␣",
   eol = "󰌑",
-})
+}
 
 -- Make folding appear/behave similar to VS Code/Zed
-vim.o.foldtext = "" -- Ensures highlights and line text are preserved
-vim.opt.fillchars:append({ fold = " " }) -- Remove all trailing characters
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use `treesitter` folding by default (LSP may override)
 vim.o.foldlevelstart = 99 -- Opens all folds created by Treesitter immediately (VS Code behavior)
 vim.o.foldlevel = 99
 vim.o.foldenable = true
 vim.o.foldcolumn = "1"
-vim.o.foldmethod = "expr"
-vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use `treesitter` folding by default (LSP may override)
+vim.o.foldtext = "" -- Ensures highlights and line text are preserved
 
 -- Sync clipboard between OS and Neovim.
 -- Using `schedule` can increase startup time.
