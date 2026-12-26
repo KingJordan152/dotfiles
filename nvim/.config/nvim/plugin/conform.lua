@@ -3,7 +3,6 @@ vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
 -- ==== Helper Functions and Variables ====
 
 local utils = require("utils")
-local package_json = nil
 local web_dev_formatters = {
   "oxfmt",
   "prettierd",
@@ -66,6 +65,8 @@ end
 ---@param formatters string[] List of formatters to filter.
 ---@return string[]
 local function require_package_json(_, formatters)
+  local package_json = require("package-json").get()
+
   -- Immediately filter out all formatters if there isn't a `package.json` file in the current working directory
   if not package_json then
     return {}
@@ -146,30 +147,6 @@ local function web_dev_adjacent_config(bufnr)
   return config
 end
 
----Watch the `package.json` (if it exists) and reread it whenever changes are made to it.
----For example, this function will run when a package is installed via `npm`.
-local function watch_package_json()
-  local package_json_path = vim.fs.joinpath(vim.fn.getcwd(), "package.json")
-  local is_readable = vim.fn.filereadable(package_json_path) == 1
-
-  if not is_readable then
-    return
-  end
-
-  utils.watch_file(package_json_path, function(_, events, unwatch)
-    -- Files are saved in different ways on different OS's
-    if (utils.is_linux and events.change) or (utils.is_mac and events.rename) then
-      package_json = utils.read_package_json()
-    end
-
-    -- Must unwatch current watcher and create a new one, otherwise changes to `package.json` will only be noticed once.
-    -- This happens because of the way Neovim handles file modifications.
-    -- For more info, see https://unix.stackexchange.com/questions/188873/using-inotifywait-along-with-vim.
-    unwatch()
-    watch_package_json()
-  end)
-end
-
 ---Gets all the formatters associated with the current buffer's filetype.
 ---@return string[] | nil
 local function get_formatters_for_buffer()
@@ -191,9 +168,6 @@ end
 -- ==== Plugin Config ====
 
 vim.o.formatexpr = "v:lua.require'conform'.formatexpr()" -- Ensures `conform` is used for formatting globally
-
-vim.schedule(function() package_json = utils.read_package_json() end) -- Only read `package.json` once during intial plugin load (non-blocking)
-watch_package_json()
 
 local css_formatters = utils.list_to_table(utils.css_filetypes, function() return web_dev_config_without_linters end)
 

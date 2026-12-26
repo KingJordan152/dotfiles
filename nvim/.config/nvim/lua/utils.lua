@@ -192,21 +192,6 @@ function M.read_json(file)
   return json
 end
 
----Returns a table containing the content of the nearest `package.json` file.
----If a `package.json` file doesn't exist in the current working directory, return
----`nil` instead.
----@return nil|table
-function M.read_package_json()
-  local package_json_path = vim.fs.joinpath(vim.fn.getcwd(), "package.json")
-  local is_readable = vim.fn.filereadable(package_json_path) == 1
-
-  if not is_readable then
-    return
-  end
-
-  return M.read_json(package_json_path)
-end
-
 ---Watch a file for various events. A file must be saved in order for "change" events to be emitted.
 ---Inspired by https://github.com/rktjmp/fwatch.nvim/blob/main/lua/fwatch.lua.
 ---@param path string Path to the file that will be watched.
