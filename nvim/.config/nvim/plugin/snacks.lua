@@ -35,7 +35,7 @@ require("snacks").setup({
     },
     sources = {
       explorer = {
-        auto_close = true,
+        auto_close = false,
       },
       projects = {
         dev = { "~/Documents", "~/Projects" },
