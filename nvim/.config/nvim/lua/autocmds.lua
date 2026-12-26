@@ -60,15 +60,6 @@ autocmd("VimResized", {
   end,
 })
 
--- Requires `vim.o.autoread = true` in order to work.
--- By default, Neovim does this for the `FocusGained` event but not `BufEnter`.
-autocmd("BufEnter", {
-  desc = "Check file for external changes upon entering its buffer",
-  pattern = "*",
-  group = augroup("autoread_file_on_bufenter", {}),
-  command = "if mode() != 'c' | checktime | endif",
-})
-
 -- Makes Neovim terminals behave more like regular terminals
 autocmd("TermOpen", {
   desc = "Enable wrap for all terminal buffers",
