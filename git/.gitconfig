@@ -1,0 +1,17 @@
+[core]
+  editor = nvim
+
+[pull]
+  rebase = false
+
+[init]
+  defaultBranch = main
+
+[push]
+  autoSetupRemote = true
+
+[mergetool]
+  prompt = false
+
+[include]
+  path = ~/.gitconfig.local # Config for this machine only
