@@ -1,5 +1,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
+vim.o.exrc = true -- Enable project-local `.nvim.lua` files
 vim.o.termguicolors = true -- Enable 24-bit RGB color
 vim.o.autoread = true -- Detect when a file has been changed outside of Neovim and re-read it
 vim.o.expandtab = true -- Use spaces instead of <Tab>
