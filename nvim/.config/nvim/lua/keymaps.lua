@@ -7,6 +7,8 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highl
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 vim.keymap.set({ "i", "c" }, "<M-BS>", "<C-w>", { desc = "Delete word backwards" })
 vim.keymap.set({ "i", "c" }, "<M-Del>", "<C-o>dw", { desc = "Delete word forwards" })
+vim.keymap.set({ "i", "c" }, "<M-b>", "<C-o>b", { desc = "Move backward one word" })
+vim.keymap.set({ "i", "c" }, "<M-f>", "<C-o>w", { desc = "Move forward one word" })
 vim.keymap.set("n", "]p", "<Cmd>ip<CR>", { desc = "Paste below current line" })
 vim.keymap.set("n", "[p", "<Cmd>ip!<CR>", { desc = "Paste above current line" })
 vim.keymap.set("n", "<C-CR>", function()
