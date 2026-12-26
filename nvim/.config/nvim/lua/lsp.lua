@@ -113,36 +113,36 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.cmd("Lsp" .. Name .. "FixAll")
       end, { desc = "Fix all fixable issues", buf = buf })
     end
+  end,
+})
 
-    vim.api.nvim_create_autocmd("LspProgress", {
-      desc = "Display LSP progress messages",
-      nested = true,
-      group = lsp_config_group,
-      buffer = buf,
-      callback = function(ev)
-        local value = ev.data.params.value
-        local status = value.kind ~= "end" and "running" or "success"
-        local message = (not value.message and status ~= "success") and status or value.message or "done"
+-- Registered once globally (rather than per `LspAttach`) to avoid duplicate handlers and so
+-- progress is still shown while the current buffer isn't attached to the client (e.g., pickers).
+vim.api.nvim_create_autocmd("LspProgress", {
+  desc = "Display LSP progress messages",
+  group = lsp_config_group,
+  callback = function(ev)
+    local value = ev.data.params.value
+    local status = value.kind ~= "end" and "running" or "success"
+    local message = (not value.message and status ~= "success") and status or value.message or "done"
 
-        -- Ignore empty messages
-        if #message == 0 then
-          return
-        end
+    -- Ignore empty messages
+    if #message == 0 then
+      return
+    end
 
-        -- Truncate messages if they're too long (e.g., Rust Analyzer)
-        if #message > 40 then
-          message = message:sub(1, 37) .. "..."
-        end
+    -- Truncate messages if they're too long (e.g., Rust Analyzer)
+    if #message > 40 then
+      message = message:sub(1, 37) .. "..."
+    end
 
-        vim.api.nvim_echo({ { message } }, false, {
-          id = "lsp." .. ev.data.client_id,
-          kind = "progress",
-          source = "vim.lsp",
-          title = value.title,
-          status = status,
-          percent = value.percentage,
-        })
-      end,
+    vim.api.nvim_echo({ { message } }, false, {
+      id = "lsp." .. ev.data.client_id,
+      kind = "progress",
+      source = "vim.lsp",
+      title = value.title,
+      status = status,
+      percent = value.percentage,
     })
   end,
 })
